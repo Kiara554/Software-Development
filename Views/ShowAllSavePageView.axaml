@@ -1,0 +1,45 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:viewModels="clr-namespace:ProjetES.ViewModels"
+             x:Class="ProjetES.Views.ShowAllSavePageView"
+             x:DataType="viewModels:ShowAllSavePageViewModel">
+
+
+	<Grid RowDefinitions="Auto,Auto,Auto" Margin="10,20">
+
+
+		<TextBlock Grid.Row="0"
+                   Text="{Binding ShowAllSavePageTitle}"
+                   FontSize="24"
+                   Margin="0,10,0,20"
+                   HorizontalAlignment="Center"/>
+
+
+		<Separator Grid.Row="1"
+                   Margin="0,0,0,30"/>
+
+		<Border Grid.Row="2"
+                Height="400">
+			<ScrollViewer>
+				<ItemsControl ItemsSource="{Binding Saves}">
+					<ItemsControl.ItemTemplate>
+						<DataTemplate>
+							<Border Background="DimGray"
+                                    Padding="10"
+                                    CornerRadius="8"
+                                    Margin="5">
+								<StackPanel>
+									<!-- Backup name -->
+									<TextBlock Text="{Binding .}"
+                                               FontSize="16"
+                                               Margin="10,0"/>
+								</StackPanel>
+							</Border>
+						</DataTemplate>
+					</ItemsControl.ItemTemplate>
+				</ItemsControl>
+			</ScrollViewer>
+		</Border>
+
+	</Grid>
+</UserControl>

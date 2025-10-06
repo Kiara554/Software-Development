@@ -1,0 +1,77 @@
+{
+  "fr": {
+    "WelcomeMessage": "Bienvenue sur ProjetES !",
+    "ButtonFrench": "Français",
+    "ButtonEnglish": "Anglais",
+    "AddSavePage": "Ajouter Sauvegarde",
+    "DeleteSavePage": "Supprimer Sauvegarde",
+    "ShowAllSavePage": "Voir Toutes les Sauvegardes",
+    "ExecuteSavePage": "Exécuter Sauvegarde",
+
+    "AddSavePageTitle": "Ajouter une nouvelle sauvegarde",
+    "BackupNameLabel": "Nom de la sauvegarde:",
+    "SelectSourceButton": "Sélectionner Source",
+    "SelectDestinationButton": "Sélectionner Destination",
+    "SourcePathLabel": "Chemin Source :",
+    "SourceCompletePathLabel": "Chemin Source de la dernière sauvegarde complète :",
+    "DestinationPathLabel": "Chemin Destination :",
+    "BackupStrategyLabel": "Choisir la stratégie :",
+    "CompleteBackupOption": "Complète",
+    "DifferentialBackupOption": "Différentielle",
+    "AddSaveButton": "Ajouter la sauvegarde",
+    "Memory": "Mémoire : ",
+    "OfflineStatus": "Hors Ligne",
+    "OnlineStatus": "En Ligne",
+    "SelectExtension": "Sélectionner une extension :",
+    "SelectExportFormat": "Sélectionner un format d'export pour le Log",
+
+
+    "DeleteSavePageTitle": "Supprimer une sauvegarde",
+    "SelectBackup": "Sélectionner la sauvegarde à supprimer :",
+    "DeleteSaveButton": "Supprimer la sauvegarde",
+
+    "ExecuteSaveButton": "Exécuter Sélection",
+    "SelectAll": "Sélectionner tout",
+    "DeselectAll": "Désélectionner tout",
+    "Loading": "Progression : ",
+    "ShowAllSavePageTitle": "Liste des Sauvegardes",
+    "AppOpen": "Le logiciel métier est ouvert, il est impossible d'exécuter une sauvegarde."
+  },
+  "en": {
+    "WelcomeMessage": "Welcome to ProjetES!",
+    "ButtonFrench": "French",
+    "ButtonEnglish": "English",
+    "AddSavePage": "Add Save",
+    "DeleteSavePage": "Delete Save",
+    "ShowAllSavePage": "Show All Saves",
+    "ExecuteSavePage": "Execute Save",
+
+    "AddSavePageTitle": "Add a new backup",
+    "BackupNameLabel": "Backup Name:",
+    "SelectSourceButton": "Select Source",
+    "SelectDestinationButton": "Select Destination",
+    "SourcePathLabel": "Source Path:",
+    "SourceCompletePathLabel": "Source path of the last full backup:",
+    "DestinationPathLabel": "Destination Path:",
+    "BackupStrategyLabel": "Choose Strategy:",
+    "CompleteBackupOption": "Complete",
+    "DifferentialBackupOption": "Differential",
+    "AddSaveButton": "Add Backup",
+    "Memory": "Memory : ",
+    "OfflineStatus": "Offline",
+    "OnlineStatus": "Online",
+    "SelectExtension": "Select an extension:",
+    "SelectExportFormat": "Select an export format for the Log",
+    "AppOpen": "The business software is open, it is impossible to execute a backup.",
+    
+    "DeleteSavePageTitle": "Delete a backup",
+    "SelectBackup": "Select the backup to delete:",
+    "DeleteSaveButton": "Delete backup",
+
+    "ExecuteSaveButton": "Execute Selection",
+    "SelectAll": "Select all",
+    "DeselectAll": "Deselect all",    
+    "Loading": "Loading: ",
+    "ShowAllSavePageTitle": "List of Backups"
+  }
+}

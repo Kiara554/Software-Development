@@ -1,0 +1,67 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+			 xmlns:vm="using:ProjetES.ViewModels"
+             xmlns:viewModels="clr-namespace:ProjetES.ViewModels"
+             x:Class="ProjetES.Views.AddSavePageView"
+             x:DataType="viewModels:AddSavePageViewModel">
+	<!-- ViewModel Binding -->
+
+	<StackPanel Margin="10 20">
+
+		<!-- Page title -->
+		<TextBlock Text="{Binding AddSavePageTitle}"
+                   FontSize="24"
+                   FontWeight="Bold"
+                   Margin="0,10,0,20"
+                   HorizontalAlignment="Center"/>
+
+		<Separator Margin="0 0 0 30"></Separator>
+
+		<!-- Input field for the backup name -->
+		<TextBlock Text="{Binding BackupNameLabel}" />
+		<TextBox Text="{Binding SaveName}" Margin="0,10" />
+
+		<!-- Buttons to select source and destination paths -->
+		<!-- First StackPanel aligned left -->
+		<StackPanel>
+			<TextBlock Text="{Binding SourcePathLabel}" Margin="0,10"/>
+			<StackPanel Orientation="Horizontal">
+				<Button Content="{Binding SelectSourceButton}" HorizontalContentAlignment="Center" Width="200" Command="{Binding SelectSourceCommand}" />
+				<TextBox Text="{Binding SourcePath}" Width="300" Margin="15 0" IsReadOnly="True" />
+			</StackPanel>
+		</StackPanel>
+
+		<StackPanel>
+			<TextBlock Text="{Binding DestinationPathLabel}" Margin="0,10"/>
+			<StackPanel Orientation="Horizontal">
+				<Button Content="{Binding SelectDestinationButton}" HorizontalContentAlignment="Center" Width="200" Command="{Binding SelectDestinationCommand}" />
+				<TextBox Text="{Binding DestinationPath}" Width="300" Margin="15 0" IsReadOnly="True" />
+			</StackPanel>
+
+			<!-- Second StackPanel aligned right -->
+		</StackPanel>
+
+		<!-- Backup strategy selection -->
+		<TextBlock Text="{Binding BackupStrategyLabel}" Margin="0,20,0,5"/>
+		<StackPanel Orientation="Horizontal" Spacing="10">
+			<RadioButton Content="{Binding CompleteBackupOption}" GroupName="BackupStrategy" IsChecked="{Binding IsCompleteBackup}"/>
+			<RadioButton Content="{Binding DifferentialBackupOption}" GroupName="BackupStrategy" IsChecked="{Binding IsDifferentialBackup}"/>
+
+
+		</StackPanel>
+
+		<StackPanel IsVisible="{Binding IsDifferentialBackup}">
+			<TextBlock Text="{Binding SourceCompletePathLabel}" Margin="0,10"/>
+			<StackPanel Orientation="Horizontal">
+				<Button Content="{Binding SelectSourceButton}" HorizontalContentAlignment="Center" Width="200" Command="{Binding SelectCompleteSourceCommand}" />
+				<TextBox Text="{Binding SourceCompletePath}" Width="300" Margin="15 0" IsReadOnly="True" />
+			</StackPanel>
+		</StackPanel>
+
+		<!-- Button to add the backup -->
+		<StackPanel>
+			<Button Content="{Binding AddSaveButton}" Margin="0,20" HorizontalAlignment="Center" Command="{Binding AddSaveCommand}"/>
+		</StackPanel>
+	</StackPanel>
+
+</UserControl>

@@ -1,0 +1,122 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:ProjetES.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="ProjetES.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Icon="/Assets/Logo.jpg"
+        Title="EasySave">
+
+	<Design.DataContext>
+		<vm:MainWindowViewModel/>
+	</Design.DataContext>
+
+	<!--  Main Grid with 2 rows: 1 for the content + 1 for the copyright -->
+	<Grid RowDefinitions="* ,Auto">
+
+		<!-- Main content -->
+		<SplitView Grid.Row="0"
+                   IsPaneOpen="{Binding IsPaneOpen}"
+                   OpenPaneLength="300"
+                   DisplayMode="CompactInline"
+                   CompactPaneLength="48"
+                   Background="#1e1e1e"
+                   PaneBackground="#1e1e1e">
+			<SplitView.Pane>
+				<StackPanel Spacing="10" Margin="5">
+					<!-- Menu button -->
+					<Button Command="{Binding TriggerPaneCommand}">
+						<PathIcon Data="{StaticResource LineHorizontal3Regular}"/>
+					</Button>
+
+					<!-- Menu -->
+					<ListBox ItemsSource="{Binding Items}" SelectedItem="{Binding SelectedListItem}">
+						<ListBox.ItemTemplate>
+							<DataTemplate DataType="{x:Type vm:ListItemTemplate}">
+								<StackPanel Spacing="15" Orientation="Horizontal">
+									<PathIcon Data="{Binding ListItemIcon}"/>
+									<TextBlock Text="{Binding Label}"/>
+								</StackPanel>
+							</DataTemplate>
+						</ListBox.ItemTemplate>
+					</ListBox>
+
+					<!-- Language button-->
+					<Grid Margin="2">
+						<Grid.ColumnDefinitions>
+							<ColumnDefinition Width="*" />
+							<ColumnDefinition Width="Auto" />
+							<ColumnDefinition Width="*" />
+							<ColumnDefinition Width="Auto" />
+							<ColumnDefinition Width="*" />
+						</Grid.ColumnDefinitions>
+
+						<Grid.RowDefinitions>
+							<RowDefinition Height="Auto"/>
+							<RowDefinition Height="Auto"/>
+						</Grid.RowDefinitions>
+
+						<!-- French button -->
+						<Button Command="{Binding ChangeLanguageCommandFr}"
+                                Background="LightGray"
+                                Grid.Column="{Binding GridColumnFrench}"
+                                Grid.Row="{Binding GridRowFrench}"
+                                Width="{Binding LanguageButtonWidth}">
+							<StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="5">
+								<Image Source="/Assets/fr.png" Width="20" Height="20"/>
+								<TextBlock Text="{Binding ButtonFrench}"/>
+							</StackPanel>
+						</Button>
+
+						<!-- English button -->
+						<Button Command="{Binding ChangeLanguageCommandEn}"
+                                Background="LightGray"
+                                Grid.Column="{Binding GridColumnEnglish}"
+                                Grid.Row="{Binding GridRowEnglish}"
+                                Width="{Binding LanguageButtonWidth}">
+							<StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="5">
+								<Image Source="/Assets/uk.png" Width="20" Height="20"/>
+								<TextBlock Text="{Binding ButtonEnglish}"/>
+							</StackPanel>
+						</Button>
+					</Grid>
+
+					<TextBlock HorizontalAlignment="Center">
+						<Run Text="{Binding MemoryUse}"/>
+						<Run Text="{Binding MemoryInMB}"/>
+						<Run Text="MB"/>
+					</TextBlock>
+				</StackPanel>
+			</SplitView.Pane>
+
+			<SplitView.Content>
+				<Border CornerRadius="12 0 0 0 " Background="#2d2d2d">
+					<TransitioningContentControl Content="{Binding CurrentPage}" />
+				</Border>
+			</SplitView.Content>
+		</SplitView>
+		<TextBlock Grid.Row="1"
+                   Text="{Binding CurrentTime}"
+                   FontSize="12"
+                   FontWeight="Bold"
+                   Foreground="Gray"
+                   HorizontalAlignment="Right"
+                   VerticalAlignment="Bottom"
+                   Margin="0,5,10,5"/>
+
+		<!--  Copyright at the bottom left -->
+		<TextBlock Grid.Row="1"
+                   Text="© 2025 EasySave - Conceived by KJSW"
+                   FontSize="12"
+                   FontWeight="Bold"
+                   Foreground="Gray"
+                   HorizontalAlignment="Left"
+                   VerticalAlignment="Bottom"
+                   Margin="10,5"/>
+
+	</Grid>
+
+</Window>

@@ -1,0 +1,77 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:viewModels="clr-namespace:ProjetES.ViewModels"
+             mc:Ignorable="d"
+             d:DesignWidth="800"
+             d:DesignHeight="450"
+             x:Class="ProjetES.Views.DeleteSavePageView"
+             x:DataType="viewModels:DeleteSavePageViewModel">
+
+	<Grid RowDefinitions="Auto,Auto,Auto,*" Margin="10 20">
+
+		<!-- Page title -->
+		<TextBlock Grid.Row="0"
+                   Text="{Binding DeleteSavePageTitle}"
+                   FontSize="24"
+                   FontWeight="Bold"
+                   Margin="0,10,0,20"
+                   HorizontalAlignment="Center"/>
+
+		<!-- Separator -->
+		<Separator Grid.Row="1"
+                   Margin="0 0 0 10"/>
+
+		<!-- Button to delete backups -->
+		<Button Grid.Row="2"
+                Name="DeleteSaveButton"
+                Content="{Binding DeleteSaveButton}"
+                Command="{Binding DeleteSaveCommand}"
+                Margin="0,10"
+                HorizontalAlignment="Center"/>
+
+		<!-- "Select All" checkbox -->
+		<CheckBox Grid.Row="2"
+                  Content="{Binding SelectAllButton}"
+                  IsChecked="{Binding SelectAll, Mode=TwoWay}"
+                  Margin="0,10,0,10"/>
+
+		<!-- Scrollable list of backups -->
+		<ScrollViewer Grid.Row="3"
+                      VerticalScrollBarVisibility="Auto"
+                      Margin="0,10">
+			<ItemsControl ItemsSource="{Binding RemoveItems}">
+				<ItemsControl.ItemTemplate>
+					<DataTemplate>
+						<Border Background="DimGray"
+                                Padding="10"
+                                CornerRadius="8"
+                                Margin="5">
+							<StackPanel>
+								<StackPanel Orientation="Horizontal" Spacing="10">
+									<!-- Checkbox -->
+									<CheckBox IsChecked="{Binding IsSelected, Mode=TwoWay}"/>
+
+									<!-- Backup name -->
+									<TextBlock Text="{Binding Name}"
+                                               FontSize="16"
+                                               VerticalAlignment="Center"/>
+								</StackPanel>
+							</StackPanel>
+						</Border>
+					</DataTemplate>
+				</ItemsControl.ItemTemplate>
+			</ItemsControl>
+		</ScrollViewer>
+		<TextBlock Grid.Row="4"
+					   Text="{Binding DeleteResultMessage}"
+					   FontSize="14"
+					   FontWeight="Bold"
+					   HorizontalAlignment="Center"
+					   VerticalAlignment="Bottom"
+					   Margin="0,0,0,10"/>
+
+	</Grid>
+	
+</UserControl>

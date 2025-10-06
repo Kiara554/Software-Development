@@ -1,0 +1,132 @@
+﻿<UserControl x:Name="Root"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:viewModels="clr-namespace:ProjetES.ViewModels"
+             x:Class="ProjetES.Views.ExecuteSavePageView"
+             x:DataType="viewModels:ExecuteSavePageViewModel">
+
+  
+    <Grid RowDefinitions="Auto,Auto,Auto,*,Auto" Margin="10,20">
+        
+    
+        <Button Grid.Row="0"
+                Content="{Binding ExecuteSaveButton}"
+                HorizontalAlignment="Center"
+                Background="Green"
+                Foreground="White"
+                HorizontalContentAlignment="Center"
+                FontSize="16"
+                Padding="15"
+                Margin="0,10"
+                Width="300"
+                IsEnabled="{Binding !IsDisable}"
+                Command="{Binding ExecuteSelectedCommand}"/>
+
+        <!-- ComboBox : sélection de l'extension -->
+        <StackPanel Grid.Row="1" Margin="0,10" Orientation="Horizontal">
+            <StackPanel>
+                <TextBlock Text="{Binding SelectExtension}" 
+                           FontSize="14" 
+                           FontWeight="Normal"
+                           Margin="0,0,0,5"/>
+    
+                <ComboBox ItemsSource="{Binding Extensions}"
+                          SelectedItem="{Binding SelectedExtension}"
+                          DisplayMemberBinding="{Binding Name}"
+                          Width="200"/>
+            </StackPanel>
+            <StackPanel Margin="20 0 0 0">
+                <TextBlock Text="{Binding SelectExportFormat}" 
+                           FontSize="14" 
+                           FontWeight="Normal"
+                           Margin="0,0,0,5"/>
+                <ComboBox ItemsSource="{Binding ExportFormats}"
+                          SelectedItem="{Binding SelectedExportFormats}"
+                          DisplayMemberBinding="{Binding Name}"
+                          Width="200"/>
+            </StackPanel>
+        </StackPanel>
+
+		<!-- "Select All" checkbox -->
+		<CheckBox Grid.Row="2"
+                  Content="{Binding SelectAllButton}"
+                  IsChecked="{Binding SelectAll, Mode=TwoWay}"
+                  Margin="0,10,0,10"/>
+
+		<!-- List of backups -->
+		<ScrollViewer Grid.Row="3"
+                      VerticalScrollBarVisibility="Auto">
+            <ItemsControl ItemsSource="{Binding SavesItems}" Margin="0 10">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Background="DimGray"
+                                Padding="10"
+                                CornerRadius="8"
+                                Margin="5">
+							<StackPanel>
+								<StackPanel Orientation="Horizontal" Spacing="10">
+									<!-- Individual checkbox -->
+									<CheckBox IsChecked="{Binding IsSelected, Mode=TwoWay}" />
+
+									<!-- Backup name -->
+									<TextBlock Text="{Binding Name}"
+                                               FontSize="16"
+                                               VerticalAlignment="Center"/>
+                                </StackPanel>
+                                <StackPanel>
+                                    <ProgressBar Height="20"
+                                                 Minimum="0"
+                                                 Maximum="100"
+                                                 Value="{Binding Progress}"/>
+                                    <TextBlock Text="{Binding Progress, StringFormat='Progression: {0}%'}"
+                                               HorizontalAlignment="Center"/>
+                                    <TextBlock Text="{Binding Filenamecopy}"
+                                               HorizontalAlignment="Center"/>
+                                    <StackPanel Orientation="Horizontal">
+                                        <ContentControl Content="{Binding Button}"/>
+                                        <ContentControl Content="{Binding ButtonStop}"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+
+		<!-- DynamicButtons -->
+		<ItemsControl Grid.Row="4"
+                      ItemsSource="{Binding DynamicButtons}">
+            <TextBlock Grid.Row="5"
+                       Text="{Binding ClientStatusText}"
+                       Foreground="{Binding ClientStatusColor}"
+                       FontSize="14"
+                       FontWeight="Bold"
+                       HorizontalAlignment="Left"
+                       Margin="0,10,0,0"/>
+            
+            <!--
+            <TextBlock Text="{Binding IpAdressClient}"></TextBlock>
+            -->
+            
+            <TextBlock HorizontalAlignment="Left" Foreground="Green">
+                <Run Text="{Binding IpAdressClient}"/>
+                <Run Text="{Binding NameClient}"/>
+            </TextBlock>
+            
+            <TextBlock Grid.Row="5"
+                       Text="{Binding AppOpenInfo}"
+                       Foreground="Red"
+                       FontSize="14"
+                       FontWeight="Bold"
+                       IsVisible="{Binding IsDisable}"
+                       HorizontalAlignment="Right"
+                       Margin="0,10,0,0"/>
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <ContentPresenter Content="{Binding}" />
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </Grid>
+</UserControl>
